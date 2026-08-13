@@ -1,0 +1,1 @@
+{"name":"Local: 03_Loop_FC_BirthdayParadox","url":"d:\\Script\\03_Loop_FC_BirthdayParadox.cpp","tests":[{"id":1786196411267,"input":"0.0\n","output":"1"},{"id":1786196420296,"input":"0.7","output":"30"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\03_Loop_FC_BirthdayParadox.cpp","group":"local","local":true}

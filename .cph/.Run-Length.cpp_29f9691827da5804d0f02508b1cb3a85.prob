@@ -1,0 +1,1 @@
+{"name":"Local: Run-Length","url":"d:\\Script\\Run-Length.cpp","tests":[{"id":1785397413648,"input":"zzzZZZZZZZZZZZZZZZZZZZZZZZZZZ","output":"z 3 Z 26"},{"id":1785397448274,"input":"ABBA","output":"A 1 B 2 A 1"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\Run-Length.cpp","group":"local","local":true}

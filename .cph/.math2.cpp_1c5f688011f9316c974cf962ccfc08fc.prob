@@ -1,0 +1,1 @@
+{"name":"Local: math2","url":"d:\\Script\\math2.cpp","tests":[{"id":1785859397593,"input":"1","output":"0.111111 "},{"id":1785859900247,"input":"1.9","output":"0.314983"},{"id":1785859908023,"input":"0.1","output":"0.036963 "}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\math2.cpp","group":"local","local":true}

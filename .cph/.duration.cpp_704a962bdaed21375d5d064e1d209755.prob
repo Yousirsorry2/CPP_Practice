@@ -1,0 +1,1 @@
+{"name":"Local: duration","url":"d:\\Script\\duration.cpp","tests":[{"id":1785847447059,"input":"2 10 20\n4 0 0\n","output":"1:49:40"},{"id":1785847503467,"input":"18 10 10\n19 0 0\n","output":"0:49:50"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\duration.cpp","group":"local","local":true}

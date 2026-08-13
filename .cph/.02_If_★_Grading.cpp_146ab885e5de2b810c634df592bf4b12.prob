@@ -1,0 +1,1 @@
+{"name":"Local: 02_If_★_Grading","url":"d:\\Script\\02_If_★_Grading.cpp","tests":[{"id":1786427731711,"input":"99.99","output":"A"},{"id":1786427735518,"input":"0.1","output":"F"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\02_If_★_Grading.cpp","group":"local","local":true}
