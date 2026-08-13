@@ -1,0 +1,1 @@
+{"name":"Local: 04_Array_Char_Count","url":"d:\\Script\\04_Array_Char_Count.cpp","tests":[{"id":1786434043646,"input":"Happy","output":"a -> 1\nh -> 1\np -> 2\ny -> 1"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\04_Array_Char_Count.cpp","group":"local","local":true}

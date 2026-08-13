@@ -1,0 +1,1 @@
+{"name":"Local: FindRoot","url":"d:\\Script\\FindRoot.cpp","tests":[{"id":1785856601009,"input":"6\n-4.0\n-12","output":"-1.12 1.786"},{"id":1785856658076,"input":"20.0\n-50.5\n-21.2","output":"-0.367 2.892"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\FindRoot.cpp","group":"local","local":true}

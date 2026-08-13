@@ -1,0 +1,1 @@
+{"name":"Local: 02_If_RegisteredMail","url":"d:\\Script\\02_If_RegisteredMail.cpp","tests":[{"id":1786182018726,"input":"50","output":"18"},{"id":1786182026352,"input":"300","output":"28"},{"id":1786182029760,"input":"5000","output":"Reject"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\02_If_RegisteredMail.cpp","group":"local","local":true}

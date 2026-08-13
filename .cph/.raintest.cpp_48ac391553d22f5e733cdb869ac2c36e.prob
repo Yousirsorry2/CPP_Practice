@@ -1,0 +1,1 @@
+{"name":"Local: raintest","url":"d:\\Script\\raintest.cpp","tests":[{"id":1785746252060,"input":"14\n1 4 2 5 1 1 4 2 3 1 6 4 5 1","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\raintest.cpp","group":"local","local":true}

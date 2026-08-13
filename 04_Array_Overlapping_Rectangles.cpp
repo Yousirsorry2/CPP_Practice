@@ -17,6 +17,8 @@ class Cube{
         int area = 0 ;
         if ((a.x2 >= b.x1 && a.x2 <= b.x2) || (a.y2 <= b.y2 && a.y2 >= b.y1) || (b.x2 >= a.x1 && b.x2 <= a.x2) ||(b.y2 <= a.y2 && b.y2 >= a.y1)){
 
+        if (a.x2 > b.x1 && a.y2 > b.y1){
+
             int x = max(a.x1,b.x1);
             int maxx = min(a.x2,b.x2);
             int y = max(a.y1,b.y1);
@@ -28,6 +30,10 @@ class Cube{
         }
         
         return area < 0 ? 0 : area ;
+            
+        }
+        
+        return 1;
     }
 };
 
@@ -58,5 +64,11 @@ int main(){
         }
     }else{
         cout << "No overlaps" ;
+    }
+    for(int i = 0 ; i < n ; i++){
+        for(int j = i ; j < n;j++){
+            if ( i == j) continue;
+            Cube::Check(a[i] ,a[j]);
+        }
     }
 }
