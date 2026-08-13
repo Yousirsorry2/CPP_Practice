@@ -32,4 +32,4 @@ int main(){
     }
     cout << save ;
 }
-//20 min
+//30 min
