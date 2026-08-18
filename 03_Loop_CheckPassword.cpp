@@ -28,11 +28,11 @@ int main(){
 
         if ( a.length() >= 12 && Yai && Lek && Num && Piset){
 
-            cout<<"strong"<<endl;
+            cout<<">> strong"<<endl;
         }else if (a.length() >= 8 && Yai && Lek && Num){
-            cout<<"weak"<<endl;
+            cout<<">> weak"<<endl;
         }else{
-            cout<<"invalid"<<endl;
+            cout<<">> invalid"<<endl;
         }
     }
     

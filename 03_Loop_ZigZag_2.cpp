@@ -1,13 +1,13 @@
 #include <iostream>
-#include <vector>
+
 using namespace std;
 
 int main(){
     int a,b ;
-    int minZig = INT_MAX;
-    int minZag = INT_MAX;
-    int maxZig = INT_MIN;
-    int maxZag = INT_MIN;
+    int minZig = 1e9;
+    int minZag = 1e9;
+    int maxZig = -1e9;
+    int maxZag = -1e9;
 
     bool zigzag = false ;
 
