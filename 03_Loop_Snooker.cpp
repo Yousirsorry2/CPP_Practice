@@ -20,7 +20,7 @@ void Check(string txt) {
     txt.erase(remove(txt.begin(), txt.end(), ' '), txt.end());
 
     if (txt.empty() || txt[0] != 'R') {
-        cout << "WRONG_INPUT\n";
+        std::cout << "WRONG_INPUT\n";
         return;
     }
 
@@ -29,23 +29,21 @@ void Check(string txt) {
     // ตรวจว่ามีตัวอักษรอื่นหรือไม่ พร้อมคิดคะแนน
     for (char c : txt) {
         if (scoreTable.count(c) == 0) {
-            cout << "WRONG_INPUT\n";
+            std::cout << "WRONG_INPUT\n";
             return;
         }
         score += scoreTable[c];
     }
 
-    // หาตำแหน่ง R ตัวสุดท้าย
-    
-    // ลำดับที่ต้องตามหลัง R ตัวสุดท้าย
     string order = "YGNBPK";
     int i = 0;
+    bool start = true ;
     while (!txt.empty() ) {
         if (txt[0] == 'R' && txt[1] == 'R') {
-            cout << "WRONG_INPUT\n";
+            std::cout << "WRONG_INPUT\n";
             return;
         }
-        if (txt[0] == 'R') {
+        if (txt[0] == 'R' && start) {
             
             if (txt.size() > 1) {
                 txt.erase(txt.begin());
@@ -56,16 +54,17 @@ void Check(string txt) {
             continue;
         }
         if (txt[0] == order[i]) {
+            start = false ;
             txt.erase(txt.begin());
             i++;
         } else {
-            cout << "WRONG_INPUT\n";
+            std::cout << "WRONG_INPUT\n";
             return;
         }
     }
 
 
-    cout << score << '\n';
+    std::cout << score << '\n';
 }
 
 int main() {
