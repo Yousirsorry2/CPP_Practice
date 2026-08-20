@@ -18,22 +18,19 @@ vector<vector<int>> arr  = {
 int row ;
 int column ;
 
+
 bool RowCheck(){
     
-    bool check = true ;
-
     for (int i = 0 ; i < 5 ; i++){
-        check = true ;
+        bool check = true ;
         for (int j = 0 ; j < 5 ; j++){
-            if(arr[i][j]){
-                
-            }else{
+            if(arr[i][j] != 1){
                 check = false ;
                 break;
             }
         }
         if (check){
-        row = i ;
+            row = i ;
             return check ;
         }
     }
@@ -42,14 +39,10 @@ bool RowCheck(){
 }
 bool CollumnCheck(){
     
-    bool check = true ;
-
     for (int i = 0 ; i < 5 ; i++){
-        check = true ;
+        bool check = true ;
         for (int j = 0 ; j < 5 ; j++){
-            if(arr[j][i]){
-                
-            }else{
+            if(arr[j][i] != 1){
                 check = false ;
                 break;
             }
@@ -65,21 +58,18 @@ bool CollumnCheck(){
 bool DiaCheck(){
     bool check = true ;
     for (int i = 0 ; i < 5 ; i++){
-        if(arr[i][i]){
-
-        }else{
+        if(arr[i][i] != 1){
             check = false ;
             break;
         }
+            
     }
     return check;
 }
 bool DiaCheck2(){
     bool check = true ;
     for (int i = 0 ; i < 5 ; i++){
-        if(arr[4-i][i]){
-
-        }else{
+        if(arr[4-i][i] != 1){
             check = false ;
             break;
         }
@@ -108,13 +98,12 @@ int main(){
     string input ;
     int im = 0 ;
     int ij = 0 ;
-    int all = 1 ;
+    int all = 0 ;
     int save = -1 ;
     while (cin >> input){
         if(input == "-1"){
             break;
         }
-
         if(input[0] == 'B'){
             im = 0 ;
         }else if(input[0] == 'I'){
@@ -128,11 +117,11 @@ int main(){
         }
 
         input.erase(input.begin());
-
+        all++;
         if (mm[im].find(input) == mm[im].end())continue;
         ij = mm[im][input];
         arr[im][ij] = 1 ;
-        all++;
+        
         if(Check() && save == -1 )save = all;
         // for(int i = 0 ; i < 5 ; i++){
         //     for(auto [k,v] : mm[i]){
@@ -177,16 +166,16 @@ int main(){
     if (collunWin){
         
         for (int j = 0 ; j < 5 ; j++){
-            auto it = mm[j].begin();
-            while(it->second != column )it++;
+            auto it = mm[column].begin();
+            while(it->second != j )it++;
             if(it->first == "*")continue;
-            if(j == 0){
+            if(column == 0){
             cout << 'B' ;
-            }else if(j == 1){
+            }else if(column == 1){
             cout << 'I' ;
-            }else if(j == 2){
+            }else if(column == 2){
             cout << 'N' ;
-            }else if(j == 3){
+            }else if(column == 3){
             cout << 'G' ;
             }else {
                 cout << 'O';
