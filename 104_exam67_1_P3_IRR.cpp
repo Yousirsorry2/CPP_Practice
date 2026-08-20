@@ -1,6 +1,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cmath>
+#include <vector>
 using namespace std;
 
 double IRR(double arr[], int n ,double mid){
@@ -14,8 +15,9 @@ double IRR(double arr[], int n ,double mid){
 int main(){
     int  n = 0 ;
     cin >> n ;
+    n++;
     double arr[n];
-    for(int i = 0 ; i<n;i++){
+    for(int i = 0 ; i< n;i++){
         cin >> arr[i];
     }
     double left = -1 ;
@@ -23,7 +25,7 @@ int main(){
     double mid = (left + rigth)/2;
     double sum = IRR(arr,n,mid);
     while(abs(sum) > pow(10.0,-8.0)){
-        if (IRR(arr,n,mid) > 0){
+        if (sum > 0){
             left = mid ;
         }else{
             rigth = mid;
@@ -31,5 +33,5 @@ int main(){
         mid = (left + rigth)/2;
         sum = IRR(arr,n,mid);
     }
-    cout <<fixed << setprecision(8)<< mid ;
+    cout << setprecision(8)<< mid <<endl ;
 }
