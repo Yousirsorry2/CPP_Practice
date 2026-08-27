@@ -13,23 +13,15 @@ class Save{
 class Cube{
     public:
     int x1 , x2 , y1 , y2 ;
-    static int Check(Cube a, Cube b){
-        int area = 0 ;
-        if ((a.x2 >= b.x1 && a.x2 <= b.x2) || (a.y2 <= b.y2 && a.y2 >= b.y1) || (b.x2 >= a.x1 && b.x2 <= a.x2) ||(b.y2 <= a.y2 && b.y2 >= a.y1)){
+    static int Check(Cube a, Cube b) {
+    int overlap_x = min(a.x2, b.x2) - max(a.x1, b.x1);
+    int overlap_y = min(a.y2, b.y2) - max(a.y1, b.y1);
 
-            int x = max(a.x1,b.x1);
-            int maxx = min(a.x2,b.x2);
-            int y = max(a.y1,b.y1);
-            int maxy = min(a.y2,b.y2);
-
-            area = (maxx - (maxx < 0 ? (-x) : x)) * (maxy - (maxy < 0 ? (-y) : y));
-            
-            
-        }
-        
-        return area < 0 ? 0 : area ;
-            
+    if (overlap_x > 0 && overlap_y > 0) {
+        return overlap_x * overlap_y;
     }
+    return 0;
+}
 };
 
 int main(){
@@ -40,7 +32,7 @@ int main(){
     for ( int i = 0 ; i < n ; i++){
         cin>>a[i].x1 >>a[i].y1>>a[i].x2 >>a[i].y2 ;
     }
-    int Max = INT_MIN ;
+    int Max = -1e9 ;
     for(int i = 0 ; i < n ; i++){
         for(int j = i ; j < n;j++){
             if ( i == j) continue;

@@ -7,7 +7,7 @@ using namespace std;
 
 class Lift{
     public:
-        string name ; 
+        int name ; 
         int start ;
         int end ;
 
@@ -36,10 +36,19 @@ int main(){
     }
     
     for (int i = 0 ; i < m ; i++){
-        pair<string,int> p = {"", INT_MAX};
+        pair<int,int> p = {1e9, 1e9};
         int count[n] = {0};
         for (int j=0;j<n; j++){
-            if ((lift[j].start <= lift[j].end && pp[i].start >= lift[j].start && pp[i].start <= lift[j].end) || (lift[j].start >= lift[j].end && pp[i].start <= lift[j].start && pp[i].start >= lift[j].end)){
+            if ((lift[j].start <= lift[j].end &&
+                pp[i].start >= lift[j].start &&
+                pp[i].start <= lift[j].end && 
+                (lift[j].end > lift[j].start) 
+                && (pp[i].end > pp[i].start)) 
+                || (lift[j].start >= lift[j].end 
+                && pp[i].start <= lift[j].start && 
+                pp[i].start >= lift[j].end && 
+                (lift[j].end < lift[j].start) 
+                && (pp[i].end < pp[i].start)) ){
                 count[j] = abs(lift[j].end - pp[i].end);
             }else{
                 count[j] = abs(pp[i].start - lift[j].end);
@@ -48,13 +57,18 @@ int main(){
 
         }
         for (int j=0;j<n; j++){
-            if (count[j] < p.second){
-                p.first = lift[j].name;
+            if (count[j] <= p.second ){
+                if (count[j] == p.second){
+                    p.first = lift[j].name <  p.first ?  lift[j].name  :  p.first;
+                }else{
+                    p.first = lift[j].name;
+                }
+                
                 p.second = count[j];
 
             }
         }
-        cout << p.first << endl;
+        cout<< ">> " << p.first << endl;
     }
 
 

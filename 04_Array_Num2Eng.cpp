@@ -71,11 +71,10 @@ map<char, string> ty = {
     {'9', "ninety"}
 }  ;
 
-void Read(string a){
+bool Read(string a){
     
-    if(a.size() > 3 ){
-        cout << "error";
-        return ;
+    if(a.size() > 3 || stoi(a) == 0){
+        return false;
     } 
 
     if(a.size() > 2 ){
@@ -90,10 +89,13 @@ void Read(string a){
         
         if(a[0] == '1'){
             cout << sip[a[1]] <<" ";
-            return;
+            return true;
         }else if(a[0] > '0'){
-            cout << ty[a[0]]<<" "<<n[a[1]]<<" ";
-            return;
+            cout << ty[a[0]]<<" ";
+            if(a[1] > '0'){
+                cout <<n[a[1]]<<" " ;
+            }
+            return true;
         }
         a.erase(a.begin());
     }
@@ -103,7 +105,7 @@ void Read(string a){
         }
     }
 
-    return;
+    return true;
 }
 
 int main(){
@@ -125,8 +127,10 @@ int main(){
             a += s.front();
             s.erase(s.begin());
         }
-        Read(a);
-        cout << "billion ";
+        if (Read(a)){
+            cout << "billion ";
+        }
+        
     }
     if (s.size()>6){
         string a ="";
@@ -134,8 +138,9 @@ int main(){
             a += s.front();
             s.erase(s.begin());
         }
-        Read(a);
-        cout << "million ";
+        if (Read(a)){
+            cout << "million ";
+        }
     }
     if (s.size()>3){
         string a ="";
@@ -143,8 +148,9 @@ int main(){
             a += s.front();
             s.erase(s.begin());
         }
-        Read(a);
-        cout << "thousand ";
+        if (Read(a)){
+            cout << "thousand ";
+        }
     }
     if (s.size()>0){
         string a ="";

@@ -21,9 +21,9 @@ int main(){
     {
         if (start){
             for ( auto [key,value] : mm){
-            if (s.find(key) != string::npos && key != save){
+            if (s.find(key) != string::npos){
                 save = key ;
-            }
+                }
             }
             start = false ;
             continue;
@@ -31,7 +31,8 @@ int main(){
 
 
         for ( auto [key,value] : mm){
-            if (s.find(key) != string::npos && key != save){
+            if (s.find(key) != string::npos && key != save  && s[s.find(key) -1] == '-'){
+                
                 save = key ;
                 pay += value ;
             }

@@ -33,7 +33,7 @@ int main(){
 
     int n;
     cin >> n ;
-    string arr[4];
+    string arr[n];
     for(int i = 0 ;i < n ; i++){
         cin >> arr[i];
     }

@@ -8,7 +8,7 @@ using namespace std ;
 int main(){
     map<char,int> mm ;
     string s ;
-    cin >> s;
+    getline(cin , s);
     for (int i = 'a'; i <= 'z'; i++){
         mm[i]= 0 ;
     }

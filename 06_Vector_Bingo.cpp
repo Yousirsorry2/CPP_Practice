@@ -158,7 +158,7 @@ int main(){
             }
             cout << it->first ;
             if (j<4){
-                cout << ", ";
+                std::cout << ", ";
             }
         }
         cout <<endl ;
