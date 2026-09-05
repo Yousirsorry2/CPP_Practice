@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องฝึกเปลี่ยนคอร์ดกีตาร์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Kanit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    font-family: 'Fredoka', 'Kanit', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #000000;
+  }
+
+  .main-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* คอร์ดปัจจุบัน */
+  .chord-display {
+    font-size: clamp(80px, 15vw, 130px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    user-select: none;
+    transition: transform 0.25s ease;
+  }
+
+  /* ตัวเลขเวลานับถอยหลัง */
+  .timer-display {
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 700;
+    margin-bottom: 30px;
+    user-select: none;
+    transition: transform 0.25s ease;
+  }
+
+  /* คอร์ดถัดไป (ด้านขวา) */
+  .next-display-container {
+    position: absolute;
+    right: 12%;
+    top: 45%;
+    transform: translateY(-50%);
+    text-align: center;
+    user-select: none;
+    transition: transform 0.25s ease;
+  }
+
+  .next-label {
+    font-size: 14px;
+    color: #888888;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .next-display {
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 700;
+    color: #555555;
+  }
+
+  /* ปุ่ม START */
+  .btn-start {
+    margin-top: -3%;
+    background-color: #00ff00;
+    color: #000000;
+    border: 4px solid #000000;
+    padding: 12px 64px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0px 4px 0px #000000;
+    transition: all 0.1s ease, transform 0.25s ease;
+    outline: none;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    z-index: 10;
+  }
+
+  .btn-start:active {
+    transform: translateY(4px);
+    box-shadow: 0px 0px 0px #000000;
+  }
+
+  /* ระยะที่ต้อง "ลอยขึ้น" คำนวณสดๆ ด้วย JS แล้วเก็บไว้ในตัวแปรนี้
+     ค่าเริ่มต้นคือ 0px (ไม่ลอย) จะถูกอัปเดตเฉพาะตอนแผงตั้งค่าเปิดอยู่เท่านั้น */
+  .main-container {
+    --float-offset: 0px;
+  }
+
+  .chord-display,
+  .timer-display,
+  .btn-start {
+    transform: translateY(calc(-1 * var(--float-offset, 0px)));
+  }
+
+  .next-display-container {
+    transform: translateY(calc(-50% - var(--float-offset, 0px)));
+  }
+
+  /* แผงควบคุมด้านล่าง */
+  .bottom-controls {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    background: #f8f8f8;
+    padding: 14px 20px;
+    border-radius: 16px;
+    border: 3px solid #000000;
+    font-size: 14px;
+    font-weight: 600;
+    width: 92%;
+    max-width: 650px;
+    box-shadow: 0px 4px 0px #000000;
+    transition: all 0.2s ease-in-out;
+  }
+
+  /* เมื่อทำงาน (START) ให้ซ่อนเนื้อหาส่วนอื่น เหลือไว้แค่ปุ่มโหมด */
+  .bottom-controls.is-running .mode-panel,
+  .bottom-controls.is-running .time-setting {
+    display: none !important;
+  }
+
+  /* แถบเลือกโหมด */
+  .mode-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-tab {
+    background: #ffffff;
+    border: 2px solid #000000;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0px 2px 0px #000000;
+    transition: all 0.1s ease;
+  }
+
+  .btn-tab.active {
+    background: #ffcc00;
+    transform: translateY(2px);
+    box-shadow: 0px 0px 0px #000000;
+  }
+
+  /* รายละเอียดของแต่ละโหมด */
+  .mode-panel {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mode-panel.active {
+    display: flex;
+  }
+
+  /* ปุ่มเลือกคอร์ดสำหรับ Practice */
+  .chord-selector {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 550px;
+    max-height: 85px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+
+  .chip-chord {
+    background: #ffffff;
+    border: 2px solid #000000;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .chip-chord.selected {
+    background: #00e5ff;
+  }
+
+  /* UI สำหรับ Song Practice Sequence */
+  .song-sequence-box {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 10px;
+    background: #ffffff;
+    border: 2px dashed #000000;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 550px;
+  }
+
+  .chip-song-item {
+    background: #ffcc00;
+    border: 2px solid #000000;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .chip-song-item:hover {
+    background: #ff9999;
+  }
+
+  /* แถบเลือกโหมดการเล่นของ Song Practice: เรียงลำดับ / สุ่ม */
+  .order-tabs {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-tab.order-tab {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  /* กล่องกรอกข้อมูล + ปุ่ม + */
+  .custom-chord-box {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    width: 100%;
+    max-width: 550px;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .custom-chord-box input {
+    flex: 1;
+    max-width: 220px;
+    padding: 6px 10px;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+
+  .btn-plus {
+    background: #00ff00;
+    border: 2px solid #000000;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 2px 0px #000000;
+  }
+
+  .btn-plus:active {
+    transform: translateY(2px);
+    box-shadow: 0px 0px 0px #000000;
+  }
+
+  .btn-clear {
+    background: #ff4d4d;
+    color: #ffffff;
+    border: 2px solid #000000;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0px 2px 0px #000000;
+  }
+
+  .btn-clear:active {
+    transform: translateY(2px);
+    box-shadow: 0px 0px 0px #000000;
+  }
+
+  .time-setting {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .time-setting input {
+    width: 46px;
+    padding: 4px;
+    border: 2px solid #000;
+    border-radius: 6px;
+    text-align: center;
+    font-family: inherit;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="main-container" id="mainContainer">
+  
+  <!-- แสดงคอร์ดหลัก -->
+  <div class="chord-display" id="chordEl">READY</div>
+
+  <!-- แสดงเวลา -->
+  <div class="timer-display" id="timerEl">5</div>
+
+  <!-- แสดงคอร์ดถัดไปด้านขวา -->
+  <div class="next-display-container">
+    <div class="next-label">NEXT</div>
+    <div class="next-display" id="nextChip">-</div>
+  </div>
+
+  <!-- ปุ่มเริ่ม/หยุด -->
+  <button class="btn-start" id="startBtn" type="button">START</button>
+
+  <!-- แผงตั้งค่าด้านล่าง -->
+  <div class="bottom-controls" id="bottomControls">
+    
+    <!-- ปุ่มเลือกโหมด (ยังคงแสดงแม้จะกด START) -->
+    <div class="mode-tabs">
+      <button class="btn-tab active" data-mode="random" type="button">สุ่มทั่วไป</button>
+      <button class="btn-tab" data-mode="practice" type="button">ฝึกเฉพาะคอร์ด</button>
+      <button class="btn-tab" data-mode="song" type="button">ฝึกตามเพลง (Loop)</button>
+    </div>
+
+    <!-- 1. โหมด: สุ่มทั่วไป -->
+    <div class="mode-panel active" id="panel-random">
+      <div style="font-size: 12px; color: #555;">รายการคอร์ดทั้งหมดที่จะใช้สุ่ม:</div>
+      <div class="chord-selector" id="randomChordPalette"></div>
+      <div class="custom-chord-box">
+        <input type="text" id="randomCustomInput" placeholder="เพิ่มคอร์ด เช่น BM, BB">
+        <button type="button" class="btn-plus" id="addRandomCustomBtn" title="เพิ่มคอร์ด">+</button>
+      </div>
+    </div>
+
+    <!-- 2. โหมด: ฝึกเฉพาะคอร์ด -->
+    <div class="mode-panel" id="panel-practice">
+      <div style="font-size: 12px; color: #555;">คลิกเลือกคอร์ดที่จะสุ่มออกมาบ่อยๆ:</div>
+      <div class="chord-selector" id="chordSelector"></div>
+      <div class="custom-chord-box">
+        <input type="text" id="practiceCustomInput" placeholder="เพิ่มคอร์ด เช่น CMAJ7">
+        <button type="button" class="btn-plus" id="addPracticeCustomBtn" title="เพิ่มคอร์ด">+</button>
+      </div>
+    </div>
+
+    <!-- 3. โหมด: ฝึกตามเพลง -->
+    <div class="mode-panel" id="panel-song">
+      <div style="font-size: 12px; color: #555;">ลำดับคอร์ดในเพลง (คลิกคอร์ดที่ปุ่มเพื่อลบออก):</div>
+      
+      <!-- แสดงคอร์ดที่อยู่ใน Loop เพลงปัจจุบัน -->
+      <div class="song-sequence-box" id="songSequenceDisplay"></div>
+
+      <!-- เลือกรูปแบบการเล่น: เรียงตามลำดับ หรือ สุ่มจากคอร์ดในเพลง -->
+      <div class="order-tabs" id="orderTabs">
+        <button type="button" class="btn-tab order-tab active" data-order="loop">เรียงตามลำดับ</button>
+        <button type="button" class="btn-tab order-tab" data-order="random">สุ่มจากคอร์ดในเพลง</button>
+      </div>
+
+      <div style="font-size: 12px; color: #555; margin-top: 2px;">กดปุ่มด้านล่างเพื่อเพิ่มคอร์ดเข้าวนลูปเพลง:</div>
+      
+      <!-- ปุ่มเลือกคอร์ดสำเร็จรูปสำหรับเพลง -->
+      <div class="chord-selector" id="songChordPalette"></div>
+
+      <!-- ช่องพิมพ์คอร์ด custom + ปุ่ม + -->
+      <div class="custom-chord-box">
+        <input type="text" id="songCustomInput" placeholder="เพิ่มคอร์ด เช่น F#M">
+        <button type="button" class="btn-plus" id="addSongCustomBtn" title="เพิ่มคอร์ด">+</button>
+        <button type="button" class="btn-clear" id="clearSongBtn">ล้างทั้งหมด</button>
+      </div>
+    </div>
+
+    <!-- ตั้งค่าเวลา -->
+    <div class="time-setting">
+      <label>สลับทุกๆ: </label>
+      <input type="number" id="minTime" value="5" min="1" max="30"> -
+      <input type="number" id="maxTime" value="5" min="1" max="30"> วินาที
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // รายการคอร์ดเริ่มต้นในระบบ
+  let ALL_CHORDS = ["A", "Am", "C", "D", "Dm", "E", "Em", "F7", "G"];
+
+  const mainContainer      = document.getElementById('mainContainer');
+  const chordEl            = document.getElementById('chordEl');
+  const nextChip           = document.getElementById('nextChip');
+  const timerEl            = document.getElementById('timerEl');
+  const startBtn           = document.getElementById('startBtn');
+  const minInput           = document.getElementById('minTime');
+  const maxInput           = document.getElementById('maxTime');
+  const bottomControls     = document.getElementById('bottomControls');
+  
+  const randomChordPalette = document.getElementById('randomChordPalette');
+  const chordSelector      = document.getElementById('chordSelector');
+  const songChordPalette   = document.getElementById('songChordPalette');
+  const songSequenceDisplay= document.getElementById('songSequenceDisplay');
+  const orderTabs          = document.querySelectorAll('.order-tab');
+  
+  const randomCustomInput  = document.getElementById('randomCustomInput');
+  const addRandomCustomBtn = document.getElementById('addRandomCustomBtn');
+  const practiceCustomInput= document.getElementById('practiceCustomInput');
+  const addPracticeCustomBtn= document.getElementById('addPracticeCustomBtn');
+  const songCustomInput    = document.getElementById('songCustomInput');
+  const addSongCustomBtn    = document.getElementById('addSongCustomBtn');
+  const clearSongBtn       = document.getElementById('clearSongBtn');
+
+  const modeTabs           = document.querySelectorAll('.btn-tab[data-mode]');
+
+  let isRunning = false;
+  let currentMode = 'random'; // 'random' | 'practice' | 'song'
+  let songOrderMode = 'loop'; // 'loop' | 'random' (เฉพาะโหมดฝึกตามเพลง)
+
+  let selectedPracticeChords = ["G"]; 
+  let songSequence = ["Am", "F", "G", "C"]; 
+  let songIndex = 0;
+
+  let lastChord = "";
+  let nextChord = "";
+  let practiceGapLeft = randomInt(1, 2);
+  let secondsLeft = 5;
+
+  function randomInt(min, max){
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  // ฟังก์ชันเพิ่มคอร์ดใหม่เข้าสู่ระบบระบบกลาง (ALL_CHORDS)
+  function registerGlobalChord(chordName) {
+    if (!chordName) return false;
+    const formatted = chordName.trim();
+    if (!formatted) return false;
+
+    const exists = ALL_CHORDS.some(c => c.toUpperCase() === formatted.toUpperCase());
+    if (!exists) {
+      ALL_CHORDS.push(formatted);
+    }
+    return formatted;
+  }
+
+  // อัปเดตและแสดงผลปุ่มคอร์ดทั้งหมดในทุกโหมด
+  function renderAllPalettes() {
+    // 1. Render สำหรับโหมดสุ่มทั่วไป (Random Panel)
+    randomChordPalette.innerHTML = '';
+    ALL_CHORDS.forEach(chord => {
+      const chip = document.createElement('div');
+      chip.className = 'chip-chord';
+      chip.textContent = chord;
+      randomChordPalette.appendChild(chip);
+    });
+
+    // 2. Render สำหรับโหมดฝึกเฉพาะคอร์ด (Practice Panel)
+    chordSelector.innerHTML = '';
+    ALL_CHORDS.forEach(chord => {
+      const chip = document.createElement('div');
+      chip.className = `chip-chord ${selectedPracticeChords.includes(chord) ? 'selected' : ''}`;
+      chip.textContent = chord;
+      chip.addEventListener('click', () => {
+        if (selectedPracticeChords.includes(chord)) {
+          selectedPracticeChords = selectedPracticeChords.filter(c => c !== chord);
+          chip.classList.remove('selected');
+        } else {
+          selectedPracticeChords.push(chord);
+          chip.classList.add('selected');
+        }
+        prepareNext();
+      });
+      chordSelector.appendChild(chip);
+    });
+
+    // 3. Render สำหรับโหมดฝึกตามเพลง (Song Palette)
+    songChordPalette.innerHTML = '';
+    ALL_CHORDS.forEach(chord => {
+      const chip = document.createElement('div');
+      chip.className = 'chip-chord';
+      chip.textContent = chord;
+      chip.addEventListener('click', () => {
+        addChordToSong(chord);
+      });
+      songChordPalette.appendChild(chip);
+    });
+  }
+
+  function handleAddRandomCustom() {
+    const val = randomCustomInput.value;
+    const added = registerGlobalChord(val);
+    if (added) {
+      renderAllPalettes();
+      randomCustomInput.value = '';
+      prepareNext();
+    }
+  }
+
+  function handleAddPracticeCustom() {
+    const val = practiceCustomInput.value;
+    const added = registerGlobalChord(val);
+    if (added) {
+      if (!selectedPracticeChords.includes(added)) {
+        selectedPracticeChords.push(added);
+      }
+      renderAllPalettes();
+      practiceCustomInput.value = '';
+      prepareNext();
+    }
+  }
+
+  function handleAddSongCustom() {
+    const val = songCustomInput.value;
+    const added = registerGlobalChord(val);
+    if (added) {
+      addChordToSong(added);
+      songCustomInput.value = '';
+    }
+  }
+
+  function addChordToSong(chordName) {
+    if (!chordName) return;
+    songSequence.push(chordName);
+    renderSongSequence();
+    renderAllPalettes();
+    prepareNext();
+  }
+
+  function renderSongSequence() {
+    songSequenceDisplay.innerHTML = '';
+    if (songSequence.length === 0) {
+      songSequenceDisplay.innerHTML = '<span style="color:#aaa; font-size:12px;">ยังไม่มีคอร์ดในวนลูป</span>';
+      return;
+    }
+
+    songSequence.forEach((chord, idx) => {
+      const item = document.createElement('div');
+      item.className = 'chip-song-item';
+      item.textContent = `${chord} ×`;
+      item.title = "คลิกเพื่อลบออก";
+      item.addEventListener('click', () => {
+        songSequence.splice(idx, 1);
+        renderSongSequence();
+        prepareNext();
+      });
+      songSequenceDisplay.appendChild(item);
+    });
+  }
+
+  addRandomCustomBtn.addEventListener('click', handleAddRandomCustom);
+  randomCustomInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleAddRandomCustom(); });
+
+  addPracticeCustomBtn.addEventListener('click', handleAddPracticeCustom);
+  practiceCustomInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleAddPracticeCustom(); });
+
+  addSongCustomBtn.addEventListener('click', handleAddSongCustom);
+  songCustomInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleAddSongCustom(); });
+
+  clearSongBtn.addEventListener('click', () => {
+    songSequence = [];
+    renderSongSequence();
+    prepareNext();
+  });
+
+  // สลับโหมดการเล่นของ "ฝึกตามเพลง": เรียงตามลำดับ (loop) หรือ สุ่มจากคอร์ดในเพลง (random)
+  orderTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (isRunning) return;
+      orderTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      songOrderMode = tab.dataset.order;
+      songIndex = 0;
+      prepareNext();
+    });
+  });
+
+  function pickRandomNormal(){
+    let c;
+    do { c = ALL_CHORDS[randomInt(0, ALL_CHORDS.length - 1)]; } while (c === lastChord && ALL_CHORDS.length > 1);
+    return c;
+  }
+
+  function pickPracticeChord(){
+    if (selectedPracticeChords.length === 0) return pickRandomNormal();
+
+    if (practiceGapLeft <= 0){
+      practiceGapLeft = randomInt(1, 2);
+      return selectedPracticeChords[randomInt(0, selectedPracticeChords.length - 1)];
+    }
+    practiceGapLeft -= 1;
+    const pool = ALL_CHORDS.filter(c => !selectedPracticeChords.includes(c) && c !== lastChord);
+    if (pool.length === 0) return selectedPracticeChords[randomInt(0, selectedPracticeChords.length - 1)];
+    return pool[randomInt(0, pool.length - 1)];
+  }
+
+  // เลือกคอร์ดถัดไปสำหรับโหมด "ฝึกตามเพลง" รองรับทั้งเรียงตามลำดับและสุ่ม
+  // consume = true จะขยับ songIndex ไปข้างหน้าจริง (ใช้ตอนกำลังเล่นอยู่)
+  // consume = false ใช้แค่ดูตัวอย่าง (preview) โดยไม่ขยับตำแหน่งจริง
+  function pickSongChord(consume){
+    if (songSequence.length === 0) return "-";
+
+    if (songOrderMode === 'random') {
+      if (songSequence.length === 1) return songSequence[0];
+      let c;
+      do { c = songSequence[randomInt(0, songSequence.length - 1)]; } while (c === lastChord);
+      return c;
+    }
+
+    // โหมดเรียงตามลำดับ (loop)
+    const chord = songSequence[songIndex % songSequence.length];
+    if (consume) songIndex++;
+    return chord;
+  }
+
+  function getNextChordCandidate(){
+    if (currentMode === 'song') {
+      return pickSongChord(true);
+    } else if (currentMode === 'practice') {
+      return pickPracticeChord();
+    } else {
+      return pickRandomNormal();
+    }
+  }
+
+  function prepareNext(){
+    if (!isRunning) {
+      if (currentMode === 'song') {
+        if (songSequence.length === 0) {
+          nextChord = "-";
+        } else if (songOrderMode === 'random') {
+          nextChord = pickSongChord(false);
+        } else {
+          nextChord = songSequence.length > 1 ? songSequence[1] : songSequence[0];
+        }
+      } else if (currentMode === 'practice') {
+        nextChord = pickPracticeChord();
+      } else {
+        nextChord = pickRandomNormal();
+      }
+    } else {
+      nextChord = getNextChordCandidate();
+    }
+    nextChip.textContent = nextChord;
+  }
+
+  // คำนวณระยะ "ลอยขึ้น" จริงจากขนาดที่ render ออกมา ใช้เฉพาะตอนแผงตั้งค่าเปิดอยู่ (ยังไม่กด START)
+  // วิธีนี้จะทำงานถูกต้องไม่ว่าแผงตั้งค่าจะสูงแค่ไหน (โหมดไหนก็ตาม, มีคอร์ดเยอะแค่ไหนก็ตาม)
+  function updateFloatOffset(){
+    if (isRunning) {
+      mainContainer.style.setProperty('--float-offset', '0px');
+      return;
+    }
+
+    // รีเซ็ตก่อนเพื่อวัดตำแหน่งจริงแบบยังไม่ลอย
+    mainContainer.style.setProperty('--float-offset', '0px');
+
+    const startRect = startBtn.getBoundingClientRect();
+    const panelRect = bottomControls.getBoundingClientRect();
+    const gap = 16; // ระยะห่างขั้นต่ำที่ต้องการระหว่างปุ่ม START กับขอบบนของแผงตั้งค่า
+
+    const overlap = (startRect.bottom + gap) - panelRect.top;
+    const offset = overlap > 0 ? Math.ceil(overlap) : 0;
+
+    mainContainer.style.setProperty('--float-offset', offset + 'px');
+  }
+
+  function getTimeRange(){
+    let min = parseInt(minInput.value, 10) || 1;
+    let max = parseInt(maxInput.value, 10) || min;
+    if (max < min) max = min;
+    return [min, max];
+  }
+
+  function advance(){
+    lastChord = nextChord;
+    chordEl.textContent = nextChord;
+
+    prepareNext();
+
+    const [min, max] = getTimeRange();
+    secondsLeft = randomInt(min, max);
+  }
+
+  function tick(){
+    if (!isRunning) return;
+    secondsLeft -= 1;
+    if (secondsLeft <= 0){
+      advance();
+    }
+    timerEl.textContent = secondsLeft;
+  }
+
+  function setRunning(running){
+    isRunning = running;
+    startBtn.textContent = running ? "STOP" : "START";
+    startBtn.style.backgroundColor = running ? "#ff4d4d" : "#00ff00";
+    
+    // ควบคุมการแสดงผลแผงด้านล่าง
+    if (running) {
+      bottomControls.classList.add('is-running');
+    } else {
+      bottomControls.classList.remove('is-running');
+    }
+
+    // เมื่อแผงตั้งค่ากำลังเปิดอยู่ (ยังไม่กด START) ให้เนื้อหาหลักลอยขึ้นพอดี
+    // ไม่ให้ทับกับแผงตั้งค่า ไม่ว่าแผงจะสูงแค่ไหนก็ตาม (คำนวณสดจากขนาดจริง)
+    updateFloatOffset();
+
+    minInput.disabled = running;
+    maxInput.disabled = running;
+    randomCustomInput.disabled = running;
+    practiceCustomInput.disabled = running;
+    songCustomInput.disabled = running;
+
+    if (running){
+      songIndex = 0;
+
+      if (currentMode === 'song') {
+        if (songOrderMode === 'random') {
+          lastChord = songSequence.length ? songSequence[randomInt(0, songSequence.length - 1)] : "READY";
+        } else {
+          lastChord = songSequence[0] || "READY";
+          songIndex = 1;
+        }
+      } else if (currentMode === 'practice') {
+        lastChord = pickPracticeChord();
+      } else {
+        lastChord = pickRandomNormal();
+      }
+
+      chordEl.textContent = lastChord;
+      prepareNext();
+
+      const [min, max] = getTimeRange();
+      secondsLeft = randomInt(min, max);
+      timerEl.textContent = secondsLeft;
+    } else {
+      chordEl.textContent = "READY";
+      timerEl.textContent = "5";
+      prepareNext();
+    }
+  }
+
+  // การสลับ Tab โหมด
+  modeTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (isRunning) return;
+
+      modeTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      currentMode = tab.dataset.mode;
+
+      document.getElementById('panel-random').classList.toggle('active', currentMode === 'random');
+      document.getElementById('panel-practice').classList.toggle('active', currentMode === 'practice');
+      document.getElementById('panel-song').classList.toggle('active', currentMode === 'song');
+
+      prepareNext();
+    });
+  });
+
+  startBtn.addEventListener('click', () => setRunning(!isRunning));
+
+  minInput.addEventListener('change', () => {
+    if (parseInt(maxInput.value,10) < parseInt(minInput.value,10)){
+      maxInput.value = minInput.value;
+    }
+  });
+
+  // เริ่มต้นการทำงาน
+  renderAllPalettes();
+  renderSongSequence();
+  prepareNext();
+  setInterval(tick, 1000);
+
+  // แผงตั้งค่าอาจสูงขึ้น/ต่ำลงได้ตลอด (สลับโหมด, เพิ่ม/ลบคอร์ด, ขนาดจอเปลี่ยน)
+  // ResizeObserver จะช่วยคำนวณระยะลอยขึ้นใหม่ให้อัตโนมัติทุกครั้งที่ขนาดแผงเปลี่ยน
+  const bottomControlsResizeObserver = new ResizeObserver(() => updateFloatOffset());
+  bottomControlsResizeObserver.observe(bottomControls);
+  window.addEventListener('resize', updateFloatOffset);
+  updateFloatOffset();
+})();
+</script>
+
+</body>
+</html>
