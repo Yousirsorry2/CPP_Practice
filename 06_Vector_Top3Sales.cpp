@@ -58,14 +58,7 @@ int main(){
             
             cout << onsale[i].name << " ";
             
-            // ใช้ floor() เพื่อปัดเศษลงและเช็คว่ามันเท่ากับค่าเดิมไหม (เพื่อดูว่าเป็นจำนวนเต็มหรือเปล่า)
-            if (total == floor(total)) {
-                // ถ้าเป็นจำนวนเต็ม (เช่น 50) บังคับโชว์ทศนิยม 1 ตำแหน่ง (50.0)
-                cout << fixed << setprecision(1) << total << endl;
-            } else {
-                // ถ้ามีเศษทศนิยมอยู่แล้ว (เช่น 71.75) รีเซ็ตกลับเป็นโหมดปกติ (defaultfloat) แล้วปริ้นตามจริง
-                cout << defaultfloat << total << endl; 
-            }
+            cout << round(onsale[i].num * onsale[i].prince*100)/100<<endl;
         }
     }
     return 0;

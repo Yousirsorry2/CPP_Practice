@@ -51,7 +51,7 @@ int main(){
     
     for (auto c : pp){
         if(c.Dup == Max){
-            cout << c.Num <<" --> x [ "<< c.startindex <<" : "<< c.endindex << " ]"<<endl;
+            cout << c.Num <<" --> x[ "<< c.startindex <<" : "<< c.endindex << " ]"<<endl;
         }
     }
 }
