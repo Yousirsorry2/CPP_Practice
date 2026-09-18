@@ -4,7 +4,7 @@ using namespace std ;
 int main(){
 
     vector<pair<string,string>> grades = {
-        {"A" ,"A"},
+        
         {"B+","A"},
         {"B", "B+"},
         {"C+","B"},
@@ -35,7 +35,7 @@ int main(){
                     for(auto [start,end] : grades){
                         if(start == grade){
                             grade = end ;
-                            cout <<"+"<< id << " " << grade << endl ; 
+                            //cout <<"+"<< id << " " << grade << endl ; 
                             break; 
                         }
                     }
@@ -48,7 +48,7 @@ int main(){
                     for(auto [start,end] : grades){
                         if(end == grade){
                             grade = start ;
-                            cout <<"-"<< id << " " << grade << endl ;
+                            //cout <<"-"<< id << " " << grade << endl ;
                             break; 
                         }
                     }

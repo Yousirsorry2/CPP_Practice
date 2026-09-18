@@ -46,30 +46,35 @@ int main(){
                 k += c ;
             }
         }
+        texts.push_back(k);
 
         for(auto c : texts){
-            cout << c ;
+            //cout << c << " ";
         }
 
         int value = 0 ;
-        if (texts[0] == "sip"){
-            value += 10 ;
-            if(texts.size()>1){
-                value += wordToNum[texts[1]];
-            }
-        }else{
-            while(!texts.empty()){
-                if( texts.size()>1){
-                    value += wordToNum[texts[0]]*wordToNum[texts[1]];
-                    texts.erase(texts.begin());
-                    texts.erase(texts.begin());
-                }else{
-                    value += wordToNum[texts[0]];
+        
+        while(!texts.empty()){
+            if (texts[0] == "sip"){
+                value += 10 ;
+                if(texts.size()>1){
+                    value += wordToNum[texts[1]];
                     texts.erase(texts.begin());
                 }
+                texts.erase(texts.begin());
+                continue;
+            }
+            if( texts.size()>1){
+                value += wordToNum[texts[0]]*wordToNum[texts[1]];
+                texts.erase(texts.begin());
+                texts.erase(texts.begin());
+            }else{
+                value += wordToNum[texts[0]];
+                texts.erase(texts.begin());
             }
         }
-        cout << value ;
+        
+        cout << value << endl ;
     }
     
 
