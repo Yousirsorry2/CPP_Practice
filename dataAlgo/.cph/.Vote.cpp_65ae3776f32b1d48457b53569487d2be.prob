@@ -1,0 +1,1 @@
+{"name":"Local: Vote","url":"d:\\Script\\Programming_Prograss_3\\dataAlgo\\Vote.cpp","tests":[{"id":1794326068309,"input":"8 2\nsomchai\nadisak\nsomchai\nyingyos\nsomchai\nadisak\ndirek\nyingyos","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\Programming_Prograss_3\\dataAlgo\\Vote.cpp","group":"local","local":true}
