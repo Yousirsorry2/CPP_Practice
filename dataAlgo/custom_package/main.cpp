@@ -23,7 +23,7 @@ int main() {
     pq1.pop();
   }
 
-  cout << "--- Order By count-Artist-Title ---" << endl;
+  cout << "--- Order By Count-Artist-Title ---" << endl;
   while (pq2.empty() == false) {
     cout << pq2.top() << endl;
     pq2.pop();

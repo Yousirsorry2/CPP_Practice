@@ -24,10 +24,42 @@ class Song {
 
 };
 
+struct CompareSell
+{
+  bool operator()(const Song& a , const Song& b )const{
+    
+    if(a.count == b.count){
+      if(a.artist == b.artist){
+        return a.title > b.title;
+      }
+      return a.artist > b.artist;
+    }
+    
+    return a.count < b.count;
+
+  }
+};
+
+
+struct  CompareArt
+{
+  bool operator()(const Song&a , const Song& b)const{
+      if(a.artist == b.artist){
+        if(a.title == b.title){
+          return a.count < b.count ;
+        }
+        return a.title > b.title;
+      }
+      return a.artist > b.artist ; 
+  }
+};
+
+
+
 
 //  you have to write something below this line 
 //  you *MIGHT* have to change the declaration of pq1 and pq2
-CP::priority_queue<Song> pq1;
-CP::priority_queue<Song> pq2;
+CP::priority_queue<Song,CompareArt> pq1;
+CP::priority_queue<Song,CompareSell> pq2;
 
 #endif

@@ -1,0 +1,1 @@
+{"name":"Local: test","url":"d:\\Script\\Programming_Prograss_3\\dataAlgo\\test.cpp","tests":[{"id":1794382614585,"input":"1 1\n1","output":""},{"id":1794809873216,"input":"1 2 \n4 3 \n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\Programming_Prograss_3\\dataAlgo\\test.cpp","group":"local","local":true}

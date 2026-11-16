@@ -18,6 +18,6 @@ void CP::queue<T>::reverse(int a,int b) {
     left++;
     rigth--;
   }
-}
+
 
 #endif
