@@ -28,14 +28,9 @@ struct CompareSell
 {
   bool operator()(const Song& a , const Song& b )const{
     
-    if(a.count == b.count){
-      if(a.artist == b.artist){
-        return a.title > b.title;
-      }
-      return a.artist > b.artist;
-    }
-    
-    return a.count < b.count;
+    if(a.count != b.count)return !(a.count > b.count);
+    if(a.artist != b.artist) return !(a.artist < b.artist);
+    return !(a.title <= b.title);
 
   }
 };
@@ -44,13 +39,9 @@ struct CompareSell
 struct  CompareArt
 {
   bool operator()(const Song&a , const Song& b)const{
-      if(a.artist == b.artist){
-        if(a.title == b.title){
-          return a.count < b.count ;
-        }
-        return a.title > b.title;
-      }
-      return a.artist > b.artist ; 
+      if(a.artist != b.artist)return !(a.artist<b.artist);
+      if(a.title != b.title) return !(a.title < b.title);
+      return !(a.count <= b.count);
   }
 };
 

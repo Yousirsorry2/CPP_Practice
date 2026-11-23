@@ -12,11 +12,9 @@ int main(){
         return n + self(self,n-1);
     };
 
-    int n;
+    vector<int> v = {4, 8, 1, 6, 3};
+    vector<int>::iterator it = v[0] ;
     
-    cin >> n ;
-
-    cout << f(f,n);
 
 }
 
