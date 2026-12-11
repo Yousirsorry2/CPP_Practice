@@ -1,20 +1,11 @@
-#include<bits/stdc++.h>
-using namespace std ;
+#include <bits/stdc++.h>
+using namespace std;
+typedef pair<int, int> pii;
 
-int main(){
-
-    auto aa = [](auto a,auto b){
-    return a < b;
-    };
-
-    auto f = [](auto&& self , int n){
-        if(n<= 1)return 1 ;
-        return n + self(self,n-1);
-    };
-
-    vector<int> v = {4, 8, 1, 6, 3};
-    vector<int>::iterator it = v[0] ;
-    
-
+int main() {
+    int i = 0 ;
+    while(i < 1e9){
+        cout << i<< "\n" ;
+        i++;
+    }
 }
-

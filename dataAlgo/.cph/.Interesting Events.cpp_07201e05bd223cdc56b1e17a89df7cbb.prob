@@ -1,0 +1,1 @@
+{"name":"Local: Interesting Events","url":"d:\\Script\\Programming_Prograss_3\\dataAlgo\\Interesting Events.cpp","tests":[{"id":1796301993878,"input":"3 1\n1 3\n2 5\n4 6\n5\n1\n2\n3\n5\n7","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Script\\Programming_Prograss_3\\dataAlgo\\Interesting Events.cpp","group":"local","local":true}
